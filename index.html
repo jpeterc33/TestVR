@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visualizador 360° VR com A-Frame</title>
+  
+  <!-- Importa a biblioteca do A-Frame -->
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+
+  <!-- Script para corrigir/silenciar o aviso do useLegacyLights -->
+  <script>
+    if (typeof THREE !== 'undefined' && 'useLegacyLights' in THREE) {
+      delete THREE.useLegacyLights;
+    }
+  </script>
+</head>
+<body style="margin: 0; overflow: hidden;">
+
+  <a-scene renderer="physicallyCorrectLights: true;">
+    
+    <a-assets>
+      <img id="textura-360" crossorigin="anonymous" src="equirectangular-pano.png">
+    </a-assets>
+
+    <a-sky src="#textura-360" rotation="0 -90 0"></a-sky>
+
+    <a-entity camera look-controls position="0 1.6 0"></a-entity>
+
+  </a-scene>
+
+</body>
+</html>
